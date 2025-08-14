@@ -25,7 +25,7 @@ It has the following columns:
 1) Smokers pay higher insurance costs than non-smokers.
 2) Higher BMI leads to higher insurance costs.
 3) Age is a important factor in determining insurance costs. 
-4) I'm in the assumption that number of children has little to no impact on insurance costs.
+4) I'm in the assumption that gender has little to no impact on insurance costs.
 5) Region does not significantly affect insurance charges.
 
 ## Project Plan
@@ -68,49 +68,99 @@ It has the following columns:
       dataset/clean_data/insurance_cleaned.csv
       ** This will be used for further analysis and visualizations.
 
+5) Visualisations
+  * Created visualizations to explore the relationships between:
+      - Age and Charges
+      - BMI and Charges
+      - Smoking Status and Charges
+      - Gender and Charges
+      - Region and Charges
+  * Used libraries like Matplotlib, Seaborn, and Plotly for visualizations.
+  * Created a Jupyter Notebook for visualizations:
+      jupyter_notebooks/visualisations.ipynb
+
 ## The rationale to map the business requirements to the Data Visualisations
-* List your business requirements and a rationale to map them to the Data Visualisations
+* The visualizations were created to validate the business requirements and hypotheses by providing insights into how different factors affect insurance costs.
+1) Smoker vs charges:
+  - bar plot showing average charges for smokers vs non-smokers.
+  - boxplot using seaborn to visualize the distribution of insurance charges based on smoking status.
+  - correlation heat map using the smoker_yes numeric column to understand the impact of smoking on insurance charges.
+
+2) Age vs charges:
+  - plotly scatter plot to visualize the relationship between age and insurance charges for smokers and non-smokers
+  - seaborn line plot to show average charges by age, differentiated by smoking status.
+
+3) BMI vs charges:
+  - using a scatter plot from matplotlib to visualize bmi vs charges
+  - plotly scatter plot to visualize the relationship between bmi and insurance charges for smokers and non-smokers by age. ( I could not get a clear picture with just the bmi vs charges scatter plot, so I added age and smoking status to the mix)
+  - Visualised the bmi impact by grouping BMI and using a basic bar plot to visualise as I Couldnt really figure out the pattern by scatter plot.
+
+4) Region vs Charges:
+  - using plotly boxplot, hued by smoker to show, smoking plays a really important role in the region vs charges.
+
+5) Gender vs charges:
+  - Used a basic pie to see the distribution of charges with respect to gender.
+  - used a box and swarm plot to visualize the distribution of insurance charges by gender, differentiated by smoking status. It clearly shows that smoking status has a significant impact on insurance charges.
 
 ## Analysis techniques used
-* List the data analysis methods used and explain limitations or alternative approaches.
-* How did you structure the data analysis techniques. Justify your response.
-* Did the data limit you, and did you use an alternative approach to meet these challenges?
-* How did you use generative AI tools to help with ideation, design thinking and code optimisation?
+* data analysis methods used: 
+  1) .describe(), .info(), and .shape methods to understand the dataset structure.
+  2) df.corr() + heatmap : To understand relationships between numerical variables.
+  3) groupby() : to calculate average charges by bmi, smoking status.
+
+* the sequence and logic of analysis done:
+  1) Used .shape, .info(), .describe() to understand the structure and contents of the dataset.
+  2) Checked for nulls and duplicates. Handled outliers in charges using winsorization to reduce skewness.
+  3) Applied one-hot encoding to the smoker column and created a derived smoker_yes column to use it for correlation analysis.
+  4) created a bmi_category column to categorize BMI into underweight, normal, overweight, and obese for plotting.
+  5) Used appropriate plotting techniques which I felt were suitable for the data and the insights I wanted to convey.
+
+* AI tools/support tutorials used:
+  1) Used ChatGPT to help with ideation,explore differnt plotting techniques suitable for my hypothesis, and guide BMI categorization
+  2) Copilot assisted in drafting the README and suggesting code structure.
+  3) Referred to LMS materials for accurate plotting syntax and selecting appropriate chart types.
 
 ## Ethical considerations
-* Were there any data privacy, bias or fairness issues with the data?
-* How did you overcome any legal or societal issues?
+* Were there any data privacy, bias or fairness issues with the data? No, since its a public accessible dataset from Kaggle.
+* How did you overcome any legal or societal issues? No.
 
 ## Unfixed Bugs
 * Please mention unfixed bugs and why they were not fixed. This section should include shortcomings of the frameworks or technologies used. Although time can be a significant variable to consider, paucity of time and difficulty understanding implementation are not valid reasons to leave bugs unfixed.
 * Did you recognise gaps in your knowledge, and how did you address them?
+- I am still developing my understanding of how well to use feature enginerring to transform data to ensure better - visualisations.
+- Also I still have to understand which plotting techniques are best suited for the data I'm handling.
+
 * If applicable, include evidence of feedback received (from peers or instructors) and how it improved your approach or understanding.
 
 ## Development Roadmap
-* What challenges did you face, and what strategies were used to overcome these challenges?
+* I had not much challenges with setting up the project or environment. But for the dataset I chose, it was pretty much clean and I wasn't sure about feauture engineering, since there are plots which could be really done with the data as such. I approached Vasi who suggested Feature engireering could be done. 
+* So I analysed the datset and realised i could do one-hot encoding on smoker to use for correlation which could not be done otherwise. ( keeping in mind smoking status is a very important factor in determining insurance costs)
+* Handled the outliers in charges and bmi using winsorization to reduce skewness and improve the distribution of the data.
+* Also I couldn't judge the impact of bmi on charges from the results of a scatterplot, so i did some research and grouped the bmi into categories to see if it makes any difference in the visualisation.
+
 * What new skills or tools do you plan to learn next based on your project experience? 
+- I would like to hone my technical skills, especially in feature engineering and data visualization techniques.
+- Work how I could make better hypothesis, aligning them with different kinds of data.
+
 
 ## Main Data Analysis Libraries
-* Here you should list the libraries you used in the project and provide an example(s) of how you used these libraries.
+* import pandas as pd  - to read from csv, write to csv and handle data from dataframe.
+* Used below for feature engineering:
+  from feature_engine.outliers import Winsorizer - to identify outliers
+  from feature_engine.encoding import OneHotEncoder - to encode category column
+  from sklearn.pipeline import Pipeline - to build a pipeline.
+* used for plotting:  
+  import matplotlib.pyplot as plt - for basic plotting.
+  import seaborn as sns - for advanced statistical data visualization.
+  import plotly.express as px - for interactive visualizations.
 
 
 ## Credits 
 
-* In this section, you need to reference where you got your content, media and extra help from. It is common practice to use code from other repositories and tutorials, however, it is important to be very specific about these sources to avoid plagiarism. 
-* You can break the credits section up into Content and Media, depending on what you have included in your project. 
-
-### Content 
-
-- The text for the Home page was taken from Wikipedia Article A
-- Instructions on how to implement form validation on the Sign-Up page was taken from [Specific YouTube Tutorial](https://www.youtube.com/)
-- The icons in the footer were taken from [Font Awesome](https://fontawesome.com/)
-
-### Media
-
-- The photos used on the home and sign-up page are from This Open-Source site
-- The images used for the gallery page were taken from this other open-source site
-
-
+* I referred to code snippets and syntaxes from LMS also going through the concept of Feature Engine.
+* I also used ChatGPT to help with ideation, explore different plotting techniques suitable for my hypothesis, and guide BMI categorization. 
+* Copilot really helped a lot in drafting the README.
 
 ## Acknowledgements (optional)
-* Thank the people who provided support through this project.
+* I would like to thank Vasi for his support and guidance through out the project.
+* Mark and Niel for imparting and equipping us with the technical knowledge/techniques needed.
